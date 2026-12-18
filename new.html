@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Dam 1.12.2: النسخة الجديدة وصلت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F9F8,#101413);--card:light-dark(#fff,#18201E);--mint:light-dark(#CDD9D6,#22302C);--soft:light-dark(#EAF1EF,#1C2623);
+--ink:light-dark(#161A19,#EEF3F1);--mut:light-dark(#5E6B68,#A3B2AE);--acc:light-dark(#3A6E61,#7CC1AE);--accbg:#3A6E61;--line:light-dark(#D3DEDA,#2C3936)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--mint);position:relative;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;direction:ltr}
+.brand i{font-style:italic}
+.brand small{font-weight:600;font-size:12px;color:var(--mut)}
+.pill{background:#161A19;color:#CDD9D6;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;direction:ltr}
+.hero{padding:30px 0 90px;text-align:center}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.15;margin:0 0 12px;font-weight:800}
+.lead{font-size:19px;color:var(--mut);margin:0 auto 26px;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accbg);color:#fff;text-decoration:none;font-weight:800;padding:15px 30px;border-radius:14px;min-height:54px;font-size:18px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.meta{font-size:14px;color:var(--mut);margin-top:12px}
+/* running beaver across the header */
+.track{position:absolute;bottom:14px;left:0;right:0;height:56px;direction:ltr;pointer-events:none}
+.runner{position:absolute;bottom:0;left:-90px;animation:run 9s linear infinite}
+.runner svg{animation:hop .35s ease-in-out infinite alternate}
+@keyframes run{to{left:calc(100% + 90px)}}
+@keyframes hop{to{transform:translateY(-5px)}}
+.ground{position:absolute;bottom:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#161A19 0 18px,transparent 18px 30px);opacity:.25}
+section{padding:60px 0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.25;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 26px;max-width:46em}
+.band{background:var(--mint)}
+/* export demo */
+.exp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:720px;margin:0 auto;box-shadow:0 20px 50px -24px rgba(22,26,25,.35)}
+.exp .top{display:flex;justify-content:space-between;align-items:center;gap:10px;direction:ltr;font-family:"Segoe UI",Inter,sans-serif;font-size:13px;color:var(--mut);margin-bottom:14px}
+.exp .q{font-size:20px;font-weight:800;min-height:34px;text-align:center;transition:opacity .3s}
+.lane{position:relative;height:64px;direction:ltr;margin-top:6px}
+.bar{position:absolute;left:0;right:0;bottom:6px;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accbg);border-radius:9px;transition:width .4s linear}
+.lane .b{position:absolute;bottom:14px;left:0;transform:translateX(-50%);transition:left .4s linear}
+.lane .b svg{animation:hop .3s ease-in-out infinite alternate}
+.done{display:none;text-align:center;padding:6px 0 0}
+.done b{display:block;font-size:22px;color:var(--acc)}
+.exp.fin .done{display:block}.exp.fin .q{display:none}
+.again{margin-top:14px;text-align:center}
+.again button{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+/* revit mock with sync bar + toast */
+.rv{position:relative;background:#2B2F2E;border-radius:18px;overflow:hidden;height:420px;direction:ltr;font-family:"Segoe UI",Inter,sans-serif;box-shadow:0 24px 60px -24px rgba(0,0,0,.5)}
+.rv .tabs{display:flex;gap:2px;padding:8px 10px 0;font-size:12px;color:#c9cfcd;white-space:nowrap;overflow:hidden}
+.rv .tabs span{padding:6px 10px;border-radius:6px 6px 0 0}
+.rv .tabs .on{background:#F6F9F8;color:#161A19;font-weight:700}
+.rv .rib{background:#F6F9F8;height:62px;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #D3DEDA}
+.rbtn{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:#161A19;line-height:1.15;text-align:center;width:62px}
+.rbtn i{width:28px;height:28px;border-radius:50%;display:block;margin-bottom:3px;transition:background .4s}
+.canvas{position:absolute;top:96px;left:0;right:0;bottom:0;background:
+ linear-gradient(#e9eeec 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#e9eeec 1px,transparent 1px) 0 0/28px 28px,#fbfcfc}
+.plan{position:absolute;left:12%;top:14%;width:58%;height:52%;border:6px solid #9aa6a3;border-radius:2px}
+.plan::after{content:"";position:absolute;left:45%;top:-6px;bottom:-6px;width:6px;background:#9aa6a3}
+/* sync bar */
+.sbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #D3DEDA;border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;color:#161A19;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);white-space:nowrap;max-width:94%}
+.halo{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;transition:background .4s}
+.dot{width:10px;height:10px;border-radius:50%;transition:background .4s}
+.sbar .br{color:#6B7774;font-weight:600}
+.chip{border-radius:9px;padding:1px 8px;font-size:11px;font-weight:700;background:#EAF1EF;color:#3A6E61}
+.chip.first{background:#E07B39;color:#fff}
+/* toast */
+.toast{position:absolute;right:12px;bottom:64px;width:300px;max-width:calc(100% - 24px);background:#fff;border-radius:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);display:flex;overflow:hidden;transform:translateX(120%);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.toast.in{transform:translateX(0)}
+.toast .strip{width:6px;flex:none}
+.toast .tb{padding:12px 14px;direction:ltr}
+.toast .tt{font-weight:800;font-size:14px;color:#161A19;display:flex;align-items:center;gap:6px}
+.toast .tm{font-family:Cairo,sans-serif;direction:rtl;text-align:right;font-size:14px;color:#3d4745;margin-top:4px;font-weight:600}
+.toast .tt i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.ctrl button{background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px}
+.ctrl button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.ctrl button[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.lt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.lt b{display:flex;align-items:center;gap:8px;font-size:17px}
+.lt b i{width:14px;height:14px;border-radius:50%}
+.lt p{margin:6px 0 0;color:var(--mut);font-size:15px}
+/* chat */
+.chat{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:460px;margin:0 auto;overflow:hidden}
+.chat .hd{background:#161A19;color:#CDD9D6;padding:12px 16px;font-weight:800;direction:ltr;display:flex;justify-content:space-between;font-family:"Segoe UI",Inter,sans-serif;font-size:14px}
+.msgs{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;font-size:15px;opacity:0;transform:translateY(8px);transition:all .4s}
+.m.show{opacity:1;transform:none}
+.m small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.m.a{background:var(--soft);align-self:flex-start}
+.m.b{background:#3A6E61;color:#fff;align-self:flex-end}.m.b small{color:#CDE6DE}
+.m.ai{background:var(--mint);align-self:flex-start;border:1px dashed var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:8px 0 8px;border-bottom:1px solid var(--line)}
+ul.ticks li b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tool h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:9px;direction:ltr;justify-content:flex-end}
+.tool h3 i{width:12px;height:12px;border-radius:4px}
+.tool p{margin:0;color:var(--mut);font-size:15px}
+.help{background:#161A19;color:#E6EDEB;border-radius:22px;padding:34px;text-align:center}
+.help h2{color:#fff}
+.help p{color:#B9C7C3;max-width:40em;margin:0 auto 20px}
+.help a.btn{background:#CDD9D6;color:#161A19}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;margin:20px 0 0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border-radius:14px;padding:16px;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accbg);color:#fff;font-weight:800;margin-bottom:6px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin-top:14px}
+footer{background:#161A19;color:#DDE6E3;padding:28px 0;font-size:14px}
+footer a{color:#9FD3C4}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+/* confetti */
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:860px){.two{grid-template-columns:1fr}.lights{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{height:380px}}
+@media(prefers-reduced-motion:reduce){.runner,.runner svg,.lane .b svg{animation:none}.runner{left:40%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <nav>
+   <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#161A19"/><text x="17" y="23.5" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="800" font-style="italic" font-size="19" fill="#CDD9D6">B</text></svg><span><i>Beaver</i> Dam <small>BY BEAVER ARCHITECT</small></span></div>
+   <span class="pill">v1.12.2</span>
+  </nav>
+  <div class="hero">
+   <h1>القندس رجع بنسخة جديدة</h1>
+   <p class="lead">Beaver Dam 1.12.2 نزلت. نفس الأدوات اللي بتوفّر عليك ساعات قبل كل تسليم، بس أسرع وأظبط، وبقت بتهزر معاك كمان عشان الشغل ما يبقاش ممل.</p>
+   <a class="btn" id="get" href="download.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>نزّل التحديث</a>
+   <p class="meta">Revit 2024 و2025 · ببلاش · بيركب فوق النسخة القديمة</p>
+  </div>
+ </div>
+ <div class="track" aria-hidden="true"><div class="ground"></div><div class="runner" id="runner"></div></div>
+</header>
+
+<section>
+ <div class="w">
+  <h2>بتطبع؟ مين قدك!</h2>
+  <p class="sub">وانت بتصدّر الشيتات من Beaver Sheet، القندس بيجري على البار وشايل الشيت، وكل كام ثانية يقولك كلمة تصبّرك. ولما تخلص بيحتفل معاك.</p>
+  <div class="exp" id="exp">
+   <div class="top"><span>Beaver Sheet · PDF + DWG</span><span id="cnt">0 / 33 sheets</span></div>
+   <div class="q" id="q">جاهز؟ يلا بينا</div>
+   <div class="done"><b>تسلم إيدك! عاااش يا نجم… عقبال طباعات كتير</b><span id="dq">خلصنا! متكررهاش تاني… اظبط حالك</span></div>
+   <div class="lane"><div class="bar"><span id="fill"></span></div><div class="b" id="eb"></div></div>
+   <div class="again"><button type="button" id="replay">اطبع تاني</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>Beaver Sync: مين بيعمل سينك دلوقتي؟</h2>
+  <p class="sub">لو انتو كذا واحد شغالين على نفس الموديل، فيه بار صغير تحت في Revit بيقولك مين بيعمل Sync دلوقتي ومين حاجز الدور بعده. ولما الحالة تتغير، بتطلعلك رسالة من جنب الشاشة. جرّب بنفسك:</p>
+  <div class="rv" aria-label="Revit window with the Beaver Sync bar">
+   <div class="tabs"><span>Architecture</span><span>Annotate</span><span>View</span><span>Manage</span><span class="on">Beaver Tools</span></div>
+   <div class="rib"><div class="rbtn"><i style="background:#D0564B"></i>Beaver Sheet</div><div class="rbtn"><i style="background:#4E8C7C"></i>Blockwork</div><div class="rbtn"><i id="ribDot" style="background:#3F8F5A"></i><span id="ribTxt">Sync<br>Ready</span></div><div class="rbtn"><i style="background:#161A19"></i>Beaver AI</div></div>
+   <div class="canvas"><div class="plan"></div></div>
+   <div class="sbar" id="sbar"><span class="halo" id="halo"><span class="dot" id="dot"></span></span><span class="br">Sync</span><span id="stxt">Ready – nobody is syncing</span><span id="chips"></span></div>
+   <div class="toast" id="toast" role="status"><div class="strip" id="tstrip"></div><div class="tb"><div class="tt"><i id="tdot"></i><span id="ttitle"></span></div><div class="tm" id="tmsg"></div></div></div>
+  </div>
+  <div class="ctrl" id="ctrl">
+   <button type="button" data-s="red-m"><i style="background:#B54A3F"></i>أحمد بيعمل سينك</button>
+   <button type="button" data-s="red-f"><i style="background:#B54A3F"></i>منة بتعمل سينك</button>
+   <button type="button" data-s="yellow"><i style="background:#D9922B"></i>حد حاجز الدور</button>
+   <button type="button" data-s="hurry"><i style="background:#D9922B"></i>حد مستنيك تخلص</button>
+   <button type="button" data-s="green"><i style="background:#3F8F5A"></i>الطريق فاضي</button>
+  </div>
+  <div class="lights">
+   <div class="lt"><b><i style="background:#B54A3F"></i>أحمر</b><p>حد تاني بيعمل Sync على نفس الموديل. البار بيقولك اسمه وبقاله كام دقيقة. لو دوست Sync، Revit يسألك: تستنى في الطابور ولا تعمل Sync برضه.</p></div>
+   <div class="lt"><b><i style="background:#D9922B"></i>أصفر</b><p>محدش بيعمل Sync، بس فيه حد حاجز الدور قبلك. الطابور بيبان أرقام جنب البار.</p></div>
+   <div class="lt"><b><i style="background:#3F8F5A"></i>أخضر</b><p>السكة سالكة. ولو كنت في الطابور، بتطلعلك رسالة إن دورك جه.</p></div>
+  </div>
+  <p class="note">البار تقدر تسحبه لأي مكان، أو تصغّره للاسم بس، أو تخفيه من شاشة Sync. وكل الهزار ده تقدر تقفله من Fun messages.</p>
+ </div>
+</section>
+
+<section>
+ <div class="w two">
+  <div>
+   <h2>Beaver Chat: الشات بقى جوه الموديل</h2>
+   <p class="sub">بدل ما تكتب لزميلك على واتساب «مين غيّر الحيطة دي؟»، اكتبها جوه Revit. الشات لوحة على يمين Revit، وبيتحفظ جوه ملف الموديل نفسه.</p>
+   <ul class="ticks">
+    <li><b>بيتحفظ مع الموديل:</b> أول ما تعمل Save أو Sync، الكلام بيتحفظ في الملف.</li>
+    <li><b>الكل يشوفه:</b> أي حد يفتح الموديل يلاقي الكلام من زرار History.</li>
+    <li><b>Beaver AI جوه الشات:</b> اسأله بالعربي «الموديل فيه كام تحذير؟»، وأي تعديل بيتعرض عليك الأول بـ Apply أو Cancel، وCtrl+Z شغال.</li>
+   </ul>
+  </div>
+  <div class="chat" aria-label="Beaver Chat example">
+   <div class="hd"><span>Beaver Chat · Tower-A.rvt</span><span>History</span></div>
+   <div class="msgs" id="msgs">
+    <div class="m a"><small>سارة</small>مين نقل حيطة الأوضة 204؟</div>
+    <div class="m b"><small>أنا</small>أنا، عشان الدكت. هعمل Sync دلوقتي</div>
+    <div class="m a"><small>أحمد</small>استنى أنا بعمل Sync الأول 😅</div>
+    <div class="m ai"><small>Beaver AI</small>الموديل فيه 37 تحذير، 12 منهم حيطان متداخلة. أوريك أماكنهم؟</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>وكل الأدوات اللي في التابة</h2>
+  <p class="sub">كلهم في تابة Beaver Tools، وكل أداة ليها شرح بالعربي جوه Help.</p>
+  <div class="grid" id="tools"></div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <div class="help">
+   <h2>حصلت مشكلة؟ إحنا معاك</h2>
+   <p>لو حاجة ما اشتغلتش، أو عندك فكرة لأداة جديدة، ابعتلي. هنراجعها مع بعض ونحلها، وأغلب الأدوات اللي فوق دي اتعملت من رسايل زي رسالتك.</p>
+   <a class="btn" href="https://www.linkedin.com/in/khaledalasas/">ابعتلي على لينكدإن</a>
+   <p style="margin-top:14px;font-size:14px">أو افتح مشكلة على <a href="https://github.com/khaledalassas-lgtm/beaver-dam/issues" style="color:#9FD3C4">GitHub</a></p>
+  </div>
+  <h2 style="margin-top:50px">التحديث في دقيقة</h2>
+  <ol class="steps">
+   <li><b>اقفل Revit</b><br>كل النسخ المفتوحة.</li>
+   <li><b>نزّل التحديث</b><br>من الزرار تحت، وفك الضغط.</li>
+   <li><b>شغّل Setup</b><br>ودوس Install.</li>
+   <li><b>افتح Revit</b><br>واختار Always Load لو سألك.</li>
+  </ol>
+  <p style="text-align:center;margin-top:26px"><a class="btn" id="get2" href="download.html">نزّل Beaver Dam 1.12.2</a></p>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <span>Beaver Dam · Beaver Architect · Cairo</span>
+  <span><a href="./">صفحة Beaver Dam</a> · <a href="https://github.com/khaledalassas-lgtm/beaver-dam/releases">Release notes</a></span>
+ </div>
+</footer>
+
+<script>
+{
+const beaver=(w)=>`<svg width="${w}" height="${w*0.75}" viewBox="0 0 64 48" aria-hidden="true"><ellipse cx="30" cy="30" rx="20" ry="13" fill="#161A19"/><circle cx="48" cy="22" r="10" fill="#161A19"/><circle cx="51" cy="19" r="2.2" fill="#CDD9D6"/><rect x="53" y="27" width="4" height="5" rx="1" fill="#fff"/><path d="M10 34q-9 2-8 9" stroke="#161A19" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M22 41v5M38 41v5" stroke="#161A19" stroke-width="4" stroke-linecap="round"/><rect x="24" y="6" width="18" height="22" rx="2" fill="#fff" stroke="#161A19" stroke-width="1.5" transform="rotate(-8 33 17)"/></svg>`;
+document.getElementById('runner').innerHTML=beaver(72);
+document.getElementById('eb').innerHTML=beaver(56);
+
+/* export demo with the real quips */
+const W=["جاري الطباعة… الصبر مفتاح الفرج","هانت أهو","بتطبع؟ مين قدك!","كنت فين يا عم؟ إحنا عايزين نسلّم","اشرب شاي على ما الشيتات تخلص","متقلقش… القندس شغّال","Revit بيعافر… سيبه يشتغل","الكونسلتنت مستني… بس إحنا أسرع","شدّ حيلك يا Revit","الصبر جميل… والشيت أجمل"];
+const D=["خلصنا! متكررهاش تاني… اظبط حالك","اتسلّم يا باشا… المرة الجاية بدري شوية","تمام كده. روح سلّم قبل ما يتصلوا","الشيتات جاهزة… القندس عمل اللي عليه","عاش! بس المرة الجاية متستناش لآخر لحظة","خلصت. اتنفّس بقى"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const exp=document.getElementById('exp'),q=document.getElementById('q'),fill=document.getElementById('fill'),eb=document.getElementById('eb'),cnt=document.getElementById('cnt');
+let t1,t2,n=0,started=false;
+function run(){clearInterval(t1);clearInterval(t2);exp.classList.remove('fin');n=0;q.textContent=pick(W);
+ t1=setInterval(()=>{n++;const p=n/33*100;fill.style.width=p+'%';eb.style.left=p+'%';cnt.textContent=n+' / 33 sheets';
+  if(n>=33){clearInterval(t1);clearInterval(t2);document.getElementById('dq').textContent=pick(D);exp.classList.add('fin');confetti(40);}},300);
+ t2=setInterval(()=>{q.style.opacity=0;setTimeout(()=>{q.textContent=pick(W);q.style.opacity=1},300)},2400);}
+document.getElementById('replay').onclick=run;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;run();o.disconnect()}},{threshold:.5}).observe(exp);
+
+/* sync bar + toast, with the real messages from Beaver Sync */
+const C={red:["#B54A3F","#FBEDEB"],yellow:["#D9922B","#FFF6E0"],green:["#3F8F5A","#E3F1E8"]};
+const S={
+ "red-m":{l:"red",bar:"Ahmed is syncing · 3 min",rib:"Busy:<br>Ahmed",chips:[],title:"Hold on a moment",msgs:["أخوك أحمد بيعمل سينك… اهدى لما يخلص يا وحش","هدّي اللعب شوية، أحمد بيعمل سينك دلوقتي","ثواني يا هندسة، أحمد بيظبط الموديل… يلا عايزين نروّح"]},
+ "red-f":{l:"red",bar:"Menna is syncing · 1 min",rib:"Busy:<br>Menna",chips:[],title:"Ladies first",msgs:["استنى البرنسيس منة بتعمل سينك… السيدات أولاً","وسّع الطريق! البرنسيس منة بتعمل سينك دلوقتي","السيدات أولاً يا هندسة، استنى منة تخلص وبعدين ادخل"]},
+ "yellow":{l:"yellow",bar:"Sara has the next turn",rib:"Wait:<br>Sara",chips:["Sara","Omar"],title:"Wait for your turn",msgs:["استنى دورك يا بطل! سارة حاجزة قبلك","الصبر حلو… الدور الجاي عند سارة"]},
+ "hurry":{l:"green",bar:"You are syncing",rib:"Syncing<br>(you)",chips:["Omar"],title:"Someone is waiting for you",tl:"yellow",msgs:["أنجز يا بطل، عمر حجز دور وراك… يلا عايزين نروّح","يا مسهّل! عمر واقف في الطابور مستنيك تخلص"]},
+ "green":{l:"green",bar:"Ready – nobody is syncing",rib:"Sync<br>Ready",chips:[],title:"The way is clear",msgs:["خلاص يا معلم الطريق فاضي، اتفضل اعمل سينك","السكة سالكة، تقدر تعمل سينك دلوقتي بأمان"]}
+};
+const $=id=>document.getElementById(id),toast=$('toast');let tt,auto,cur='green';
+function show(k,user){const s=S[k],c=C[s.l],tc=C[s.tl||s.l];cur=k;
+ $('dot').style.background=c[0];$('halo').style.background=c[1];$('ribDot').style.background=c[0];$('ribTxt').innerHTML=s.rib;$('stxt').textContent=s.bar;
+ $('chips').innerHTML=s.chips.map((x,i)=>`<span class="chip${i?'':' first'}">${i+1} ${x}</span> `).join('');
+ document.querySelectorAll('#ctrl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+ toast.classList.remove('in');clearTimeout(tt);
+ setTimeout(()=>{$('tstrip').style.background=tc[0];$('tdot').style.background=tc[0];$('ttitle').textContent=s.title;$('tmsg').textContent=pick(s.msgs);toast.classList.add('in');tt=setTimeout(()=>toast.classList.remove('in'),7000)},250);
+ if(user){clearInterval(auto);auto=null}}
+document.querySelectorAll('#ctrl button').forEach(b=>b.onclick=()=>show(b.dataset.s,true));
+const order=["red-m","yellow","green","red-f","hurry","green"];let oi=0;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();show(order[0]);auto=setInterval(()=>{oi=(oi+1)%order.length;show(order[oi])},5200)}},{threshold:.4}).observe($('sbar'));
+
+/* chat messages pop in */
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();[...document.querySelectorAll('.m')].forEach((m,i)=>setTimeout(()=>m.classList.add('show'),400+i*900))}},{threshold:.4}).observe($('msgs'));
+
+/* tools */
+const T=[["Beaver Sheet","#D0564B","طباعة وتصدير اللوح PDF وDWG وDWF وNWC وIFC وصور في خطوة واحدة."],["Sheet Management","#3B78C9","تسمية وترقيم وتعديل الشيتات بالجملة."],["View Management + QuickViews","#8A68C2","إدارة الفيوهات وفتح اللي محتاجه بسرعة."],["View Aligner","#2E9C86","الفيوهات في نفس المكان على كل الشيتات."],["Worksets + Beaver Sync","#D9922B","الـ Worksets، ومين بيعمل Sync دلوقتي."],["Blockwork Openings","#4E8C7C","يمسك لينك الميكانيكا أو الإنشائي، يلاقي كل مكان بيقطع البلوك ويعمل الفتحات بالمسافة اللي تحددها، ويحدّثها لو الماسورة اتحركت."],["Room Finishes + Find by ID","#3A6E61","أرضيات وأسقف للغرف بضغطة، وتجيب أي عنصر برقمه."],["Model Health","#B54A3F","درجة للموديل من 100 وتقرير تصدّره."],["Beaver AI + Beaver Chat","#161A19","مساعد بالعربي، وشات للفريق محفوظ جوه الموديل."]];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$('tools').innerHTML=T.map(t=>`<div class="tool"><h3>${e(t[0])}<i style="background:${t[1]}"></i></h3><p>${e(t[2])}</p></div>`).join('');
+
+/* confetti on download */
+function confetti(k){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=["#4E8C7C","#CDD9D6","#D0564B","#D9922B","#3B78C9","#161A19"];
+ for(let i=0;i<k;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+['get','get2'].forEach(id=>$(id).addEventListener('click',ev=>{ev.preventDefault();confetti(70);setTimeout(()=>location.href=$(id).href,650)}));
+}
+</script>
+</body>
+</html>
