@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Dam: أدوات Revit مجانية</title>
+<meta name="claude:search" content="A download and install page for Beaver Dam, a free set of Revit add-in tools for architects and BIM teams. Visitors read what the tools do, download the installer and follow a short install guide with help for Windows and Revit warnings. Mint and black design in Arabic with an English switch, like a product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F9F8,#101413);--card:light-dark(#fff,#18201E);--mint:light-dark(#CDD9D6,#22302C);--soft:light-dark(#EAF1EF,#1C2623);
+--ink:light-dark(#161A19,#EEF3F1);--mut:light-dark(#5E6B68,#A3B2AE);--acc:light-dark(#3A6E61,#7CC1AE);--accbg:#3A6E61;--line:light-dark(#D3DEDA,#2C3936);--warn:light-dark(#8A5A12,#E7B866);--warnbg:light-dark(#FBF3E4,#2A2316)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:Inter,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--mint)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;direction:ltr}
+.brand i{font-style:italic;letter-spacing:-.5px}
+.brand small{font-weight:600;font-size:12px;color:var(--mut);letter-spacing:.5px}
+.lang{background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.lang:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:28px 0 56px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 14px;font-weight:800}
+.lead{font-size:18px;color:var(--mut);margin:0 0 24px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accbg);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:12px;min-height:52px;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.meta{font-size:14px;color:var(--mut);margin-top:12px}
+/* ribbon mock */
+.rv{background:var(--card);border-radius:16px;box-shadow:0 20px 50px -20px rgba(22,26,25,.35);overflow:hidden;direction:ltr;font-family:"Segoe UI",Inter,sans-serif}
+.rv .tabs{display:flex;gap:2px;background:#2B2F2E;padding:8px 10px 0;font-size:12px;color:#c9cfcd;overflow:hidden;white-space:nowrap}
+.rv .tabs span{padding:6px 10px;border-radius:6px 6px 0 0}
+.rv .tabs .on{background:var(--card);color:var(--ink);font-weight:700}
+.rv .rib{display:flex;flex-wrap:wrap;gap:0;padding:12px 8px 6px;border-bottom:1px solid var(--line)}
+.pn{padding:0 10px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
+.pn .bs{display:flex;gap:6px}
+.pn b{display:block;font-size:10.5px;text-align:center;color:var(--mut);font-weight:600;margin-top:6px}
+.tl{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;text-align:center;line-height:1.2;color:var(--ink);padding:4px 2px;border-radius:8px}
+.tl i{width:32px;height:32px;border-radius:8px;display:block}
+.tl.hot{background:var(--soft);outline:1.5px solid var(--acc)}
+.rv .stage{padding:18px;background:var(--soft);display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:72%;background:var(--accbg);border-radius:9px}
+.quip{font-family:Cairo,sans-serif;direction:rtl;font-size:14px;font-weight:700;margin-bottom:8px}
+.qs{font-size:12px;color:var(--mut);margin-top:6px}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tool h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:10px}
+.tool h3 i{width:12px;height:12px;border-radius:4px;flex:none}
+.tool p{margin:0;color:var(--mut);font-size:15px}
+.band{background:var(--mint)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{background:var(--card);border-radius:14px;padding:20px 18px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accbg);color:#fff;font-weight:800;font-size:18px;margin-bottom:10px}
+.steps b{display:block;font-size:17px;margin-bottom:2px}
+.steps span{color:var(--mut);font-size:15px}
+.warns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.wn{background:var(--warnbg);border-radius:14px;padding:18px}
+.wn b{color:var(--warn);display:block;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kv b{display:block;font-size:15px;margin-bottom:4px}
+.kv p{margin:0;color:var(--mut);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{background:#161A19;color:#DDE6E3;padding:32px 0}
+footer a{color:#9FD3C4}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+[data-l]{display:none}
+html[lang=ar] [data-l=ar],html[lang=en] [data-l=en]{display:revert}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{grid-template-columns:1fr}}
+@media(max-width:560px){.steps,.warns{grid-template-columns:1fr}.tl{width:54px}}
+@media(prefers-reduced-motion:no-preference){.bar span{animation:g 3s ease-in-out infinite alternate}@keyframes g{from{width:18%}to{width:92%}}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <nav>
+   <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#161A19"/><text x="17" y="23.5" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="800" font-style="italic" font-size="19" fill="#CDD9D6">B</text></svg><span><i>Beaver</i> Dam <small>BY BEAVER ARCHITECT</small></span></div>
+   <button class="lang" id="lang" type="button">English</button>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1><span data-l="ar">أدوات Revit مجانية بتوفّر ساعات قبل كل تسليم</span><span data-l="en">Free Revit tools that save hours before every submission</span></h1>
+    <p class="lead"><span data-l="ar">Beaver Dam تابة جوه Revit فيها أدوات للشيتات والطباعة والفيوهات وفتحات البلوك وفحص الموديل، ومساعد ذكي تكلّمه بالعربي. عاملها معماري بيستخدمها في شغله كل يوم.</span><span data-l="en">Beaver Dam adds a tab inside Revit with tools for sheets, printing, views, blockwork openings and model checks, plus an AI assistant you can talk to in Arabic. Built by an architect who uses it on real projects every day.</span></p>
+    <div class="cta">
+     <a class="btn" id="dl" href="https://github.com/khaledalassas-lgtm/beaver-dam/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span data-l="ar">نزّل Beaver Dam</span><span data-l="en">Download Beaver Dam</span></a>
+     <a class="btn ghost" href="#install"><span data-l="ar">خطوات التسطيب</span><span data-l="en">How to install</span></a>
+    </div>
+    <p class="meta"><span data-l="ar">نسخة 1.12.2 · Revit 2024 و2025 · ببلاش · من غير صلاحيات أدمن</span><span data-l="en">Version 1.12.2 · Revit 2024 and 2025 · Free · No admin rights needed</span></p>
+   </div>
+   <div class="rv" aria-label="Beaver Tools tab in Revit">
+    <div class="tabs"><span>Architecture</span><span>Structure</span><span>Annotate</span><span>View</span><span>Manage</span><span class="on">Beaver Tools</span></div>
+    <div class="rib" id="rib"></div>
+    <div class="stage">
+     <div><div class="quip">بتطبع؟ مين قدك!</div><div class="bar"><span></span></div><div class="qs">Beaver Sheet · Exporting 24 of 33 sheets · PDF + DWG</div></div>
+     <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true"><ellipse cx="30" cy="30" rx="20" ry="13" fill="#161A19"/><circle cx="48" cy="22" r="10" fill="#161A19"/><circle cx="51" cy="19" r="2.2" fill="#CDD9D6"/><rect x="53" y="27" width="4" height="5" rx="1" fill="#fff"/><path d="M10 34q-9 2-8 9" stroke="#161A19" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M22 41v5M38 41v5" stroke="#161A19" stroke-width="4" stroke-linecap="round"/><rect x="24" y="6" width="18" height="22" rx="2" fill="#fff" stroke="#161A19" stroke-width="1.5" transform="rotate(-8 33 17)"/></svg>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section>
+ <div class="w">
+  <h2><span data-l="ar">إيه اللي جوه التابة</span><span data-l="en">What's in the tab</span></h2>
+  <p class="sub"><span data-l="ar">كل أداة بتحل حاجة بتاخد وقت في الشغل اليومي، وتابة Help جوه الأداة بتشرح كل واحدة بالعربي والإنجليزي.</span><span data-l="en">Each tool takes care of a slow daily job. The Help tab inside explains every tool in Arabic and English.</span></p>
+  <div class="grid" id="tools"></div>
+ </div>
+</section>
+
+<section class="band" id="install">
+ <div class="w">
+  <h2><span data-l="ar">التسطيب في دقيقة</span><span data-l="en">Install in a minute</span></h2>
+  <p class="sub"><span data-l="ar">من غير صلاحيات أدمن ومن غير أي برامج تانية. لو عندك نسخة قديمة، السيتب بيحدّثها.</span><span data-l="en">No admin rights and nothing else to install. If you have an older version, Setup updates it.</span></p>
+  <ol class="steps">
+   <li><b data-l="ar">اقفل Revit</b><b data-l="en">Close Revit</b><span data-l="ar">اقفل كل نسخ Revit المفتوحة.</span><span data-l="en">Close every open Revit window.</span></li>
+   <li><b data-l="ar">نزّل وفك الضغط</b><b data-l="en">Download and extract</b><span data-l="ar">نزّل الملف من الزرار فوق، وفك ضغطه في أي فولدر.</span><span data-l="en">Download the file from the button above and extract it to any folder.</span></li>
+   <li><b data-l="ar">شغّل Setup</b><b data-l="en">Run Setup</b><span data-l="ar">دبل كليك على Setup، اكتب إيميلك ودوس Install.</span><span data-l="en">Double-click Setup, type your email and click Install.</span></li>
+   <li><b data-l="ar">افتح Revit</b><b data-l="en">Open Revit</b><span data-l="ar">أول مرة اختار Always Load، وهتلاقي تابة Beaver Tools.</span><span data-l="en">The first time, choose Always Load. The Beaver Tools tab appears.</span></li>
+  </ol>
+  <div class="warns">
+   <div class="wn"><b data-l="ar">لو ويندوز طلّع "Windows protected your PC"</b><b data-l="en">If Windows shows "Windows protected your PC"</b><span data-l="ar">دوس More info وبعدين Run anyway. ده بيظهر لأن الأداة لسه مش موقّعة بشهادة، مش لأن فيها مشكلة.</span><span data-l="en">Click More info, then Run anyway. It shows because the tool isn't code-signed yet.</span></div>
+   <div class="wn"><b data-l="ar">لو Revit طلّع "Security – Unsigned Add-In"</b><b data-l="en">If Revit shows "Security – Unsigned Add-In"</b><span data-l="ar">اختار Always Load مرة واحدة، ومش هيسألك تاني.</span><span data-l="en">Choose Always Load once and Revit won't ask again.</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <h2><span data-l="ar">بالوضوح كده</span><span data-l="en">Plainly</span></h2>
+  <div class="kv">
+   <div><b data-l="ar">ببلاش</b><b data-l="en">Free</b><p data-l="ar">كل الأدوات مجانية، وبتنزل تحديثات كل شوية من اقتراحات المستخدمين.</p><p data-l="en">Every tool is free, and updates come often, mostly from users' ideas.</p></div>
+   <div><b data-l="ar">البيانات اللي بتتسجّل</b><b data-l="en">What gets recorded</b><p data-l="ar">إيميلك وقت التسطيب، وأنهي أداة فتحتها وإمتى. ده عشان نعرف عدد المستخدمين ونقرر الأداة الجاية.</p><p data-l="en">Your email at install, and which tool you open and when. It's used to count users and decide what to build next.</p></div>
+   <div><b data-l="ar">محتاج مساعدة؟</b><b data-l="en">Need help?</b><p data-l="ar">ابعت رسالة على <a href="https://www.linkedin.com/in/khaledalasas/">لينكدإن</a>، وأغلب الأدوات اتبنت من رسايل زي دي.</p><p data-l="en">Send a message on <a href="https://www.linkedin.com/in/khaledalasas/">LinkedIn</a>. Most of these tools started from messages like that.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="w">
+  <h2><span data-l="ar">أسئلة بتتكرر</span><span data-l="en">Common questions</span></h2>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <span>Beaver Dam · Beaver Architect · Cairo</span>
+  <span><a href="https://github.com/khaledalassas-lgtm/beaver-dam/releases">Release notes</a> · <a href="https://www.linkedin.com/in/khaledalasas/">LinkedIn</a></span>
+ </div>
+</footer>
+
+<script>
+{
+const T=[
+ ["Beaver Sheet","#D0564B","طباعة وتصدير اللوح PDF وDWG وDWF وNWC وIFC وصور في خطوة واحدة، بأسامي ملفات زي ما انت عايز.","Print and export sheets to PDF, DWG, DWF, NWC, IFC and images in one go, with the file names you set."],
+ ["Sheet Management","#3B78C9","ترتيب وتسمية وتعديل الشيتات بالجملة بدل واحد واحد.","Rename, renumber and edit sheets in bulk instead of one by one."],
+ ["View Management + QuickViews","#8A68C2","إدارة الفيوهات ونسخها وتنظيفها، وفتح الفيو اللي محتاجه بسرعة.","Manage, duplicate and clean up views, and jump to the view you need."],
+ ["View Aligner","#2E9C86","يظبط مكان الفيوهات على كل الشيتات زي بعض.","Lines up views in the same spot across all your sheets."],
+ ["Worksets + Beaver Sync","#D9922B","إدارة الـ Worksets والـ Sync مع السنترال من غير ما الشغل يقف.","Manage worksets and sync with central without stopping your work."],
+ ["Blockwork Openings","#4E8C7C","تمسك أي لينك ميكانيكا أو كهربا أو إنشائي، يلاقي كل مكان بيقطع حوائط البلوك ويعمل الفتحات بالمسافة اللي تحددها، ويحدّثها لو الماسورة اتحركت.","Reads any MEP or structural link, finds every place it cuts blockwork walls, cuts the openings with your clearance and updates them when pipes move."],
+ ["Room Finishes + Find by ID","#3A6E61","أرضيات وأسقف لكل الغرف بضغطة، وتجيب أي عنصر برقمه جوه الموديل أو اللينك وتعمله Section Box.","Floors and ceilings for every room in one click, and find any element by its ID in the model or a link, with a section box."],
+ ["Model Health","#B54A3F","درجة للموديل من 100 ونسبة لكل معيار: التحذيرات والغرف والفيوهات على الشيتات وملفات الكاد، مع تقرير تصدّره.","A score out of 100 for the model, with a result for warnings, rooms, views on sheets and CAD files, and a report you can export."],
+ ["Beaver AI","#161A19","مساعد تكلّمه بالعربي: «الموديل فيه كام تحذير؟» أو «اعملي شيتات للأدوار». أي تعديل بيتعرض عليك الأول وانت توافق.","An assistant you can talk to in Arabic: \"How many warnings?\" or \"Make sheets for the levels\". Any change is shown to you first."]
+];
+const R=[["Sheets",[["Beaver Sheet","#D0564B",1],["Sheet Mgmt","#3B78C9"]]],["Views",[["QuickViews","#8A68C2"],["Aligner","#2E9C86"]]],["Arch",[["Blockwork","#4E8C7C"],["Finishes","#3A6E61"]]],["Model",[["Health","#B54A3F"],["Sync","#D9922B"],["Beaver AI","#161A19"]]]];
+const F=[
+ ["هل الأداة ببلاش فعلاً؟","Is it really free?","أيوه، كل الأدوات مجانية.","Yes. Every tool is free."],
+ ["بتشتغل على أنهي نسخة Revit؟","Which Revit versions?","نسخة 1.12.2 بتشتغل على Revit 2024 و2025.","Version 1.12.2 works with Revit 2024 and 2025."],
+ ["محتاج أدمن على الجهاز؟","Do I need admin rights?","لأ، السيتب بيسطّب لحسابك انت بس.","No. Setup installs for your Windows user only."],
+ ["إزاي أحدّث لنسخة جديدة؟","How do I update?","نزّل آخر نسخة من نفس الزرار، اقفل Revit، وشغّل Setup تاني.","Download the latest version from the same button, close Revit and run Setup again."],
+ ["إزاي أشيلها؟","How do I uninstall?","ابعتلي على لينكدإن وأنا أساعدك خطوة بخطوة.","Message me on LinkedIn and I'll walk you through it."]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('tools').innerHTML=T.map(t=>`<div class="tool"><h3><i style="background:${t[1]}"></i>${e(t[0])}</h3><p data-l="ar">${e(t[2])}</p><p data-l="en">${e(t[3])}</p></div>`).join('');
+document.getElementById('rib').innerHTML=R.map(p=>`<div class="pn"><div class="bs">${p[1].map(b=>`<div class="tl${b[2]?' hot':''}"><i style="background:${b[1]}"></i>${e(b[0])}</div>`).join('')}</div><b>${e(p[0])}</b></div>`).join('');
+document.getElementById('faq').innerHTML=F.map(f=>`<details><summary><span data-l="ar">${e(f[0])}</span><span data-l="en">${e(f[1])}</span></summary><p data-l="ar">${e(f[2])}</p><p data-l="en">${e(f[3])}</p></details>`).join('');
+const h=document.documentElement,b=document.getElementById('lang');
+const set=l=>{h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربي';document.title=l==='ar'?'Beaver Dam: أدوات Revit مجانية':'Beaver Dam: free Revit tools';try{localStorage.setItem('bd-lang',l)}catch(_){}};
+let s='ar';try{s=location.hash==='#en'?'en':(localStorage.getItem('bd-lang')||'ar')}catch(_){}
+set(s);
+b.addEventListener('click',()=>set(h.lang==='ar'?'en':'ar'));
+}
+</script>
+</body>
+</html>
