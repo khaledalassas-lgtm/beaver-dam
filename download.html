@@ -19,13 +19,18 @@ a{color:#8FD0BC}
 <div class="dot"></div>
 <h1>التحميل بيبدأ دلوقتي…</h1>
 <p id="msg">بنجيب آخر نسخة من Beaver Dam.</p>
-<p>لو التحميل ما بدأش، <a id="alt" href="https://drive.usercontent.google.com/download?id=1sonH5BL0L9-4wNCTd1IpLmi-EvIbjv2K&amp;export=download&amp;confirm=t">دوس هنا</a>.</p>
+<p id="altp">لو التحميل ما بدأش، <a id="alt" href="https://github.com/khaledalassas-lgtm/beaver-dam/releases/latest">دوس هنا</a>.</p>
 <p><a href="./">ارجع لصفحة Beaver Dam</a></p>
 </div>
 <script>
 (function(){
   var api="https://api.github.com/repos/khaledalassas-lgtm/beaver-dam/releases/latest";
-  var fallback="https://drive.usercontent.google.com/download?id=1sonH5BL0L9-4wNCTd1IpLmi-EvIbjv2K&export=download&confirm=t"; // v1.12.2 on Drive until a GitHub release has the file
+  function wait(){
+    document.querySelector("h1").textContent="النسخة الجديدة بتترفع دلوقتي";
+    document.getElementById("msg").textContent="ارجع لنفس اللينك ده بعد شوية وهيحمّل على طول. آسفين على التأخير!";
+    document.getElementById("altp").style.display="none";
+    document.querySelector(".dot").style.animation="none";
+  }
   fetch(api,{headers:{"Accept":"application/vnd.github+json"}})
     .then(function(r){if(!r.ok)throw 0;return r.json();})
     .then(function(rel){
@@ -35,7 +40,10 @@ a{color:#8FD0BC}
       document.getElementById("alt").href=a.browser_download_url;
       location.href=a.browser_download_url;
     })
-    .catch(function(){location.href=fallback;});
+    .catch(function(){
+      // no release file yet (or API limit): show the wait message
+      wait();
+    });
 })();
 </script>
 </body>
