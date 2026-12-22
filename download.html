@@ -41,8 +41,9 @@ a{color:#8FD0BC}
       location.href=a.browser_download_url;
     })
     .catch(function(){
-      // no release file yet (or API limit): show the wait message
-      wait();
+      // GitHub did not answer (busy office network, or no file yet): open the release page instead
+      document.getElementById("msg").textContent="بنفتحلك صفحة آخر نسخة… نزّل ملف الـ Setup من تحت.";
+      location.href="https://github.com/khaledalassas-lgtm/beaver-dam/releases/latest";
     });
 })();
 </script>
